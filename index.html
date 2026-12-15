@@ -7,41 +7,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#fff;--soft:rgba(255,255,255,.72);--card:rgba(255,255,255,.13);--line:rgba(255,255,255,.22);--sun:#ffd24a}
+:root{--u:min(1vw,1.7vh);--ink:#fff;--soft:rgba(255,255,255,.72);--card:rgba(255,255,255,.13);--line:rgba(255,255,255,.22);--sun:#ffd24a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color:var(--ink);font:400 1.4vw/1.4 Rubik,Arial,sans-serif;overflow:hidden;
+body{margin:0;color:var(--ink);font:400 calc(1.4*var(--u))/1.4 Rubik,Arial,sans-serif;overflow:hidden;
  background:linear-gradient(160deg,var(--g1,#1d6fd1),var(--g2,#59b6f5));transition:background 2s}
-.wrap{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:2.2vw;height:100vh;padding:3vw 3.4vw}
+.wrap{display:grid;max-width:calc(100*var(--u));margin:auto;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:calc(2.2*var(--u));height:100vh;padding:calc(3*var(--u)) calc(3.4*var(--u))}
 .top{display:flex;justify-content:space-between;align-items:baseline}
-.hello{font-size:3.6vw;font-weight:800;margin:0;line-height:1.05}
-.date{color:var(--soft);font-size:1.6vw}
-.clock{font-size:4.2vw;font-weight:300;letter-spacing:.02em;direction:ltr}
-.main{display:flex;flex-direction:column;gap:2vw}
-.hero{display:flex;align-items:center;gap:2.4vw;margin-top:.5vw}
-.hero svg{width:13vw;height:13vw;flex:none;filter:drop-shadow(0 .6vw 1.2vw rgba(0,0,0,.18))}
-.temp{font-size:10vw;font-weight:700;line-height:.9;direction:ltr}
-.city{font-size:2.4vw;font-weight:500}
-.desc{font-size:1.9vw;color:var(--soft)}
-.facts{display:flex;gap:2vw;margin-top:.6vw;color:var(--soft);font-size:1.35vw;flex-wrap:wrap}
+.hello{font-size:calc(3.6*var(--u));font-weight:800;margin:0;line-height:1.05}
+.date{color:var(--soft);font-size:calc(1.6*var(--u))}
+.clock{font-size:calc(4.2*var(--u));font-weight:300;letter-spacing:.02em;direction:ltr}
+.main{display:flex;flex-direction:column;gap:calc(2*var(--u))}
+.hero{display:flex;align-items:center;gap:calc(2.4*var(--u));margin-top:.calc(5*var(--u))}
+.hero svg{width:calc(13*var(--u));height:calc(13*var(--u));flex:none;filter:drop-shadow(0 .calc(6*var(--u)) calc(1.2*var(--u)) rgba(0,0,0,.18))}
+.temp{font-size:calc(10*var(--u));font-weight:700;line-height:.9;direction:ltr}
+.city{font-size:calc(2.4*var(--u));font-weight:500}
+.desc{font-size:calc(1.9*var(--u));color:var(--soft)}
+.facts{display:flex;gap:calc(2*var(--u));margin-top:.calc(6*var(--u));color:var(--soft);font-size:calc(1.35*var(--u));flex-wrap:wrap}
 .facts b{color:var(--ink);font-weight:500}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.9vw;margin-top:auto}
-.day{background:var(--card);border:1px solid var(--line);border-radius:1.4vw;padding:1.2vw .6vw;text-align:center;backdrop-filter:blur(8px)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.calc(9*var(--u));margin-top:auto}
+.day{background:var(--card);border:1px solid var(--line);border-radius:calc(1.4*var(--u));padding:calc(1.2*var(--u)) .calc(6*var(--u));text-align:center;backdrop-filter:blur(8px)}
 .day.today{background:rgba(255,255,255,.26)}
-.day .n{font-weight:500;font-size:1.5vw}
-.day svg{width:4.4vw;height:4.4vw;margin:.5vw auto;display:block}
-.day .hi{font-size:2vw;font-weight:700}
-.day .lo{color:var(--soft);font-size:1.4vw}
-.day .rain{font-size:1.1vw;color:#cfe9ff;margin-top:.3vw;min-height:1.5vw}
-.side{display:flex;flex-direction:column;gap:1vw;justify-content:center}
-.side h2{margin:0 0 .4vw;font-size:1.6vw;font-weight:500;color:var(--soft)}
-.w{display:grid;grid-template-columns:3.6vw minmax(0,1fr) auto;align-items:center;gap:1vw;background:var(--card);border:1px solid var(--line);border-radius:1.2vw;padding:1vw 1.3vw}
-.w svg{width:3.6vw;height:3.6vw}
-.w .nm{font-weight:500;font-size:1.6vw}
-.w .tm{color:var(--soft);font-size:1.15vw}
-.w .t{font-size:2.6vw;font-weight:700;direction:ltr}
-.w .hl{color:var(--soft);font-size:1.1vw;text-align:left;direction:ltr}
-.status{position:fixed;bottom:1vw;left:1.4vw;font-size:1vw;color:var(--soft)}
+.day .n{font-weight:500;font-size:calc(1.5*var(--u))}
+.day svg{width:calc(4.4*var(--u));height:calc(4.4*var(--u));margin:.calc(5*var(--u)) auto;display:block}
+.day .hi{font-size:calc(2*var(--u));font-weight:700}
+.day .lo{color:var(--soft);font-size:calc(1.4*var(--u))}
+.day .rain{font-size:calc(1.1*var(--u));color:#cfe9ff;margin-top:.calc(3*var(--u));min-height:calc(1.5*var(--u))}
+.side{display:flex;flex-direction:column;gap:calc(1*var(--u));justify-content:center}
+.side h2{margin:0 0 .calc(4*var(--u));font-size:calc(1.6*var(--u));font-weight:500;color:var(--soft)}
+.w{display:grid;grid-template-columns:calc(3.2*var(--u)) minmax(0,1fr) auto;align-items:center;gap:calc(1*var(--u));background:var(--card);border:1px solid var(--line);border-radius:calc(1.2*var(--u));padding:calc(.7*var(--u)) calc(1.2*var(--u))}
+.w svg{width:calc(3.6*var(--u));height:calc(3.6*var(--u))}
+.w .nm{font-weight:500;font-size:calc(1.6*var(--u))}
+.w .tm{color:var(--soft);font-size:calc(1.15*var(--u))}
+.w .t{font-size:calc(2.6*var(--u));font-weight:700;direction:ltr}
+.w .hl{color:var(--soft);font-size:calc(1.1*var(--u));text-align:left;direction:ltr}
+.status{margin-top:calc(.4*var(--u));font-size:calc(1*var(--u));color:var(--soft)}
 @media (max-aspect-ratio:1/1){body{overflow:auto;font-size:16px}.wrap{grid-template-columns:1fr;height:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -53,7 +53,7 @@ body{margin:0;color:var(--ink);font:400 1.4vw/1.4 Rubik,Arial,sans-serif;overflo
   <section class="main">
     <div class="top">
       <div><h1 class="hello" id="hello">בוקר טוב, בר</h1><div class="date" id="date"></div></div>
-      <div class="clock" id="clock"></div>
+      <div style="display:flex;align-items:center"><div class="clock" id="clock"></div><button id="snd" type="button">▶ צלילי בוקר</button></div>
     </div>
     <div class="hero">
       <div id="heroIcon"></div>
@@ -69,14 +69,14 @@ body{margin:0;color:var(--ink);font:400 1.4vw/1.4 Rubik,Arial,sans-serif;overflo
   <aside class="side">
     <h2>בעולם עכשיו</h2>
     <div id="world"></div>
+    <div class="status" id="status"></div>
   </aside>
 </div>
-<div class="status" id="status"></div>
 <style>
-#snd{position:fixed;bottom:1.6vw;right:3.4vw;font:500 1.4vw Rubik,Arial,sans-serif;color:#fff;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:3vw;padding:.8vw 1.8vw;cursor:pointer}
+#snd{margin-inline-start:calc(1.6*var(--u));vertical-align:middle;font:500 calc(1.4*var(--u)) Rubik,Arial,sans-serif;color:#fff;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:calc(3*var(--u));padding:.calc(8*var(--u)) calc(1.8*var(--u));cursor:pointer}
 #snd:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 </style>
-<button id="snd" type="button">▶ צלילי בוקר</button>
+
 <script>
 {
 const HOME={n:'ראשון לציון',lat:31.973,lon:34.789,tz:'Asia/Jerusalem'};
@@ -146,7 +146,7 @@ async function load(){
   }).join('');
   $('world').innerHTML=rest.map((c,i)=>{
    const w=WORLD[i];
-   return `<div class="w" style="margin-bottom:1vw">${icon(kind(c.current.weather_code))}<div><div class="nm">${w.n}</div><div class="tm" data-tz="${w.tz}"></div></div><div><div class="t">${r(c.current.temperature_2m)}°</div><div class="hl">${r(c.daily.temperature_2m_min[0])}° / ${r(c.daily.temperature_2m_max[0])}°</div></div></div>`;
+   return `<div class="w" style="margin-bottom:calc(.8*var(--u))">${icon(kind(c.current.weather_code))}<div><div class="nm">${w.n}</div><div class="tm" data-tz="${w.tz}"></div></div><div><div class="t">${r(c.current.temperature_2m)}°</div><div class="hl">${r(c.daily.temperature_2m_min[0])}° / ${r(c.daily.temperature_2m_max[0])}°</div></div></div>`;
   }).join('');
   $('status').textContent='עודכן '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
   tick();
