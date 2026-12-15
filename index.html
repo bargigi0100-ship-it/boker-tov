@@ -12,35 +12,35 @@
 html,body{height:100%}
 body{margin:0;color:var(--ink);font:400 calc(1.4*var(--u))/1.4 Rubik,Arial,sans-serif;overflow:hidden;
  background:linear-gradient(160deg,var(--g1,#1d6fd1),var(--g2,#59b6f5));transition:background 2s}
-.wrap{display:grid;max-width:calc(100*var(--u));margin:auto;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:calc(2.2*var(--u));height:100vh;padding:calc(3*var(--u)) calc(3.4*var(--u))}
+.wrap{display:grid;max-width:calc(100*var(--u));margin:auto;grid-template-columns:minmax(0,3.4fr) minmax(0,1fr);gap:calc(2.2*var(--u));height:100vh;padding:calc(3*var(--u)) calc(3.4*var(--u))}
 .top{display:flex;justify-content:space-between;align-items:baseline}
 .hello{font-size:calc(3.6*var(--u));font-weight:800;margin:0;line-height:1.05}
 .date{color:var(--soft);font-size:calc(1.6*var(--u))}
 .clock{font-size:calc(4.2*var(--u));font-weight:300;letter-spacing:.02em;direction:ltr}
 .main{display:flex;flex-direction:column;gap:calc(2*var(--u))}
-.hero{display:flex;align-items:center;gap:calc(2.4*var(--u));margin-top:.calc(5*var(--u))}
-.hero svg{width:calc(13*var(--u));height:calc(13*var(--u));flex:none;filter:drop-shadow(0 .calc(6*var(--u)) calc(1.2*var(--u)) rgba(0,0,0,.18))}
+.hero{display:flex;align-items:center;gap:calc(2.4*var(--u));margin-top:calc(.5*var(--u))}
+.hero svg{width:calc(13*var(--u));height:calc(13*var(--u));flex:none;filter:drop-shadow(0 calc(.6*var(--u)) calc(1.2*var(--u)) rgba(0,0,0,.18))}
 .temp{font-size:calc(10*var(--u));font-weight:700;line-height:.9;direction:ltr}
 .city{font-size:calc(2.4*var(--u));font-weight:500}
 .desc{font-size:calc(1.9*var(--u));color:var(--soft)}
-.facts{display:flex;gap:calc(2*var(--u));margin-top:.calc(6*var(--u));color:var(--soft);font-size:calc(1.35*var(--u));flex-wrap:wrap}
+.facts{display:flex;gap:calc(2*var(--u));margin-top:calc(.6*var(--u));color:var(--soft);font-size:calc(1.35*var(--u));flex-wrap:wrap}
 .facts b{color:var(--ink);font-weight:500}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.calc(9*var(--u));margin-top:auto}
-.day{background:var(--card);border:1px solid var(--line);border-radius:calc(1.4*var(--u));padding:calc(1.2*var(--u)) .calc(6*var(--u));text-align:center;backdrop-filter:blur(8px)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(.9*var(--u));margin-top:auto}
+.day{background:var(--card);border:1px solid var(--line);border-radius:calc(1.4*var(--u));padding:calc(1.2*var(--u)) calc(.6*var(--u));text-align:center;backdrop-filter:blur(8px)}
 .day.today{background:rgba(255,255,255,.26)}
 .day .n{font-weight:500;font-size:calc(1.5*var(--u))}
-.day svg{width:calc(4.4*var(--u));height:calc(4.4*var(--u));margin:.calc(5*var(--u)) auto;display:block}
+.day svg{width:calc(4.4*var(--u));height:calc(4.4*var(--u));margin:calc(.5*var(--u)) auto;display:block}
 .day .hi{font-size:calc(2*var(--u));font-weight:700}
 .day .lo{color:var(--soft);font-size:calc(1.4*var(--u))}
-.day .rain{font-size:calc(1.1*var(--u));color:#cfe9ff;margin-top:.calc(3*var(--u));min-height:calc(1.5*var(--u))}
+.day .rain{font-size:calc(1.1*var(--u));color:#cfe9ff;margin-top:calc(.3*var(--u));min-height:calc(1.5*var(--u))}
 .side{display:flex;flex-direction:column;gap:calc(1*var(--u));justify-content:center}
-.side h2{margin:0 0 .calc(4*var(--u));font-size:calc(1.6*var(--u));font-weight:500;color:var(--soft)}
-.w{display:grid;grid-template-columns:calc(3.2*var(--u)) minmax(0,1fr) auto;align-items:center;gap:calc(1*var(--u));background:var(--card);border:1px solid var(--line);border-radius:calc(1.2*var(--u));padding:calc(.7*var(--u)) calc(1.2*var(--u))}
-.w svg{width:calc(3.6*var(--u));height:calc(3.6*var(--u))}
-.w .nm{font-weight:500;font-size:calc(1.6*var(--u))}
-.w .tm{color:var(--soft);font-size:calc(1.15*var(--u))}
-.w .t{font-size:calc(2.6*var(--u));font-weight:700;direction:ltr}
-.w .hl{color:var(--soft);font-size:calc(1.1*var(--u));text-align:left;direction:ltr}
+.side h2{margin:0 0 calc(.3*var(--u));font-size:calc(1.2*var(--u));font-weight:500;color:var(--soft)}
+.w{display:grid;grid-template-columns:calc(2.2*var(--u)) minmax(0,1fr) auto;align-items:center;gap:calc(.6*var(--u));background:var(--card);border:1px solid var(--line);border-radius:calc(.9*var(--u));padding:calc(.5*var(--u)) calc(.8*var(--u))}
+.w svg{width:calc(2.2*var(--u));height:calc(2.2*var(--u))}
+.w .nm{font-weight:500;font-size:calc(1.15*var(--u))}
+.w .tm{color:var(--soft);font-size:calc(.9*var(--u))}
+.w .t{font-size:calc(1.6*var(--u));font-weight:700;direction:ltr}
+.w .hl{color:var(--soft);font-size:calc(.85*var(--u));text-align:left;direction:ltr}
 .status{margin-top:calc(.4*var(--u));font-size:calc(1*var(--u));color:var(--soft)}
 @media (max-aspect-ratio:1/1){body{overflow:auto;font-size:16px}.wrap{grid-template-columns:1fr;height:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -52,7 +52,7 @@ body{margin:0;color:var(--ink);font:400 calc(1.4*var(--u))/1.4 Rubik,Arial,sans-
 <div class="wrap">
   <section class="main">
     <div class="top">
-      <div><h1 class="hello" id="hello">בוקר טוב, בר</h1><div class="date" id="date"></div></div>
+      <div><h1 class="hello" id="hello">בוקר טוב, משפחת גיגי</h1><div class="date" id="date"></div></div>
       <div style="display:flex;align-items:center"><div class="clock" id="clock"></div><button id="snd" type="button">▶ צלילי בוקר</button></div>
     </div>
     <div class="hero">
@@ -73,7 +73,7 @@ body{margin:0;color:var(--ink);font:400 calc(1.4*var(--u))/1.4 Rubik,Arial,sans-
   </aside>
 </div>
 <style>
-#snd{margin-inline-start:calc(1.6*var(--u));vertical-align:middle;font:500 calc(1.4*var(--u)) Rubik,Arial,sans-serif;color:#fff;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:calc(3*var(--u));padding:.calc(8*var(--u)) calc(1.8*var(--u));cursor:pointer}
+#snd{margin-inline-start:calc(1.6*var(--u));vertical-align:middle;font:500 calc(1.4*var(--u)) Rubik,Arial,sans-serif;color:#fff;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:calc(3*var(--u));padding:calc(.8*var(--u)) calc(1.8*var(--u));cursor:pointer}
 #snd:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 </style>
 
@@ -117,8 +117,7 @@ function tick(){
  $('clock').textContent=now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:HOME.tz});
  $('date').textContent=now.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:HOME.tz});
  const h=+now.toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:HOME.tz});
- $('hello').textContent=(h<12&&h>=5?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב')+', בר';
- document.querySelectorAll('[data-tz]').forEach(e=>e.textContent=now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:e.dataset.tz}));
+  document.querySelectorAll('[data-tz]').forEach(e=>e.textContent=now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:e.dataset.tz}));
 }
 
 async function load(){
