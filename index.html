@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בוקר טוב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--soft:rgba(255,255,255,.72);--card:rgba(255,255,255,.13);--line:rgba(255,255,255,.22);--sun:#ffd24a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:400 1.4vw/1.4 Rubik,Arial,sans-serif;overflow:hidden;
+ background:linear-gradient(160deg,var(--g1,#1d6fd1),var(--g2,#59b6f5));transition:background 2s}
+.wrap{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:2.2vw;height:100vh;padding:3vw 3.4vw}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.hello{font-size:3.6vw;font-weight:800;margin:0;line-height:1.05}
+.date{color:var(--soft);font-size:1.6vw}
+.clock{font-size:4.2vw;font-weight:300;letter-spacing:.02em;direction:ltr}
+.main{display:flex;flex-direction:column;gap:2vw}
+.hero{display:flex;align-items:center;gap:2.4vw;margin-top:.5vw}
+.hero svg{width:13vw;height:13vw;flex:none;filter:drop-shadow(0 .6vw 1.2vw rgba(0,0,0,.18))}
+.temp{font-size:10vw;font-weight:700;line-height:.9;direction:ltr}
+.city{font-size:2.4vw;font-weight:500}
+.desc{font-size:1.9vw;color:var(--soft)}
+.facts{display:flex;gap:2vw;margin-top:.6vw;color:var(--soft);font-size:1.35vw;flex-wrap:wrap}
+.facts b{color:var(--ink);font-weight:500}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.9vw;margin-top:auto}
+.day{background:var(--card);border:1px solid var(--line);border-radius:1.4vw;padding:1.2vw .6vw;text-align:center;backdrop-filter:blur(8px)}
+.day.today{background:rgba(255,255,255,.26)}
+.day .n{font-weight:500;font-size:1.5vw}
+.day svg{width:4.4vw;height:4.4vw;margin:.5vw auto;display:block}
+.day .hi{font-size:2vw;font-weight:700}
+.day .lo{color:var(--soft);font-size:1.4vw}
+.day .rain{font-size:1.1vw;color:#cfe9ff;margin-top:.3vw;min-height:1.5vw}
+.side{display:flex;flex-direction:column;gap:1vw;justify-content:center}
+.side h2{margin:0 0 .4vw;font-size:1.6vw;font-weight:500;color:var(--soft)}
+.w{display:grid;grid-template-columns:3.6vw minmax(0,1fr) auto;align-items:center;gap:1vw;background:var(--card);border:1px solid var(--line);border-radius:1.2vw;padding:1vw 1.3vw}
+.w svg{width:3.6vw;height:3.6vw}
+.w .nm{font-weight:500;font-size:1.6vw}
+.w .tm{color:var(--soft);font-size:1.15vw}
+.w .t{font-size:2.6vw;font-weight:700;direction:ltr}
+.w .hl{color:var(--soft);font-size:1.1vw;text-align:left;direction:ltr}
+.status{position:fixed;bottom:1vw;left:1.4vw;font-size:1vw;color:var(--soft)}
+@media (max-aspect-ratio:1/1){body{overflow:auto;font-size:16px}.wrap{grid-template-columns:1fr;height:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rays{transform-origin:50px 50px;animation:spin 40s linear infinite}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="main">
+    <div class="top">
+      <div><h1 class="hello" id="hello">בוקר טוב, בר</h1><div class="date" id="date"></div></div>
+      <div class="clock" id="clock"></div>
+    </div>
+    <div class="hero">
+      <div id="heroIcon"></div>
+      <div>
+        <div class="city">ראשון לציון</div>
+        <div class="temp" id="heroT">--°</div>
+        <div class="desc" id="heroD">טוען תחזית…</div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </div>
+    <div class="week" id="week"></div>
+  </section>
+  <aside class="side">
+    <h2>בעולם עכשיו</h2>
+    <div id="world"></div>
+  </aside>
+</div>
+<div class="status" id="status"></div>
+<style>
+#snd{position:fixed;bottom:1.6vw;right:3.4vw;font:500 1.4vw Rubik,Arial,sans-serif;color:#fff;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:3vw;padding:.8vw 1.8vw;cursor:pointer}
+#snd:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+</style>
+<button id="snd" type="button">▶ צלילי בוקר</button>
+<script>
+{
+const HOME={n:'ראשון לציון',lat:31.973,lon:34.789,tz:'Asia/Jerusalem'};
+const WORLD=[
+ {n:'ניו יורק',lat:40.7128,lon:-74.006,tz:'America/New_York'},
+ {n:'לונדון',lat:51.5072,lon:-0.1276,tz:'Europe/London'},
+ {n:'פריז',lat:48.8566,lon:2.3522,tz:'Europe/Paris'},
+ {n:'דובאי',lat:25.2048,lon:55.2708,tz:'Asia/Dubai'},
+ {n:'טוקיו',lat:35.6762,lon:139.6503,tz:'Asia/Tokyo'},
+ {n:'מיאמי',lat:25.7617,lon:-80.1918,tz:'America/New_York'}
+];
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+
+function kind(c){if(c===0)return'sun';if(c<=2)return'part';if(c===3)return'cloud';if(c<=48)return'fog';if(c<=67||(c>=80&&c<=82))return'rain';if(c<=77||c===85||c===86)return'snow';return'storm'}
+const DESC={sun:'שמשי ובהיר',part:'מעונן חלקית',cloud:'מעונן',fog:'ערפל',rain:'גשום',snow:'שלג',storm:'סופות רעמים'};
+const SKY={sun:['#1a73d9','#5fc3ff'],part:['#2c6fb8','#7fb8e6'],cloud:['#4b6276','#8aa1b4'],fog:['#5d6b78','#9aa7b2'],rain:['#2b3f5c','#577596'],snow:['#5f7c99','#a9c2d8'],storm:['#1f2436','#46506e']};
+
+function icon(k){
+ const sun='<g class="rays" stroke="#ffd24a" stroke-width="5" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<line x1="50" y1="12" x2="50" y2="20" transform="rotate(${a} 50 50)"/>`).join('')+'</g><circle cx="50" cy="50" r="19" fill="#ffd24a"/>';
+ const cl=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M25 60h50a16 16 0 0 0 0-32 22 22 0 0 0-42-6 18 18 0 0 0-8 38z" fill="${f}"/></g>`;
+ const drops=c=>[30,48,66].map(x=>`<line x1="${x}" y1="74" x2="${x-5}" y2="88" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join('');
+ let b='';
+ if(k==='sun')b=sun;
+ else if(k==='part')b=`<g transform="translate(-12 -12) scale(.85)">${sun}</g>`+cl(8,12,.85,'#fff');
+ else if(k==='cloud')b=cl(-14,-4,.9,'#dfe8f0')+cl(2,6,.9,'#fff');
+ else if(k==='fog')b=cl(0,-6,.9,'#eef3f7')+[70,82].map(y=>`<line x1="18" y1="${y}" x2="82" y2="${y}" stroke="#eef3f7" stroke-width="5" stroke-linecap="round"/>`).join('');
+ else if(k==='rain')b=cl(0,-8,.9,'#eaf1f8')+drops('#7cc4ff');
+ else if(k==='snow')b=cl(0,-8,.9,'#fff')+[30,50,70].map(x=>`<circle cx="${x}" cy="82" r="4" fill="#fff"/>`).join('');
+ else b=cl(0,-8,.9,'#c9d1e0')+'<path d="M52 66l-10 16h9l-5 14 15-20h-9l6-10z" fill="#ffd24a"/>';
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+}
+
+const $=id=>document.getElementById(id);
+const r=n=>Math.round(n);
+
+function tick(){
+ const now=new Date();
+ $('clock').textContent=now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:HOME.tz});
+ $('date').textContent=now.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:HOME.tz});
+ const h=+now.toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:HOME.tz});
+ $('hello').textContent=(h<12&&h>=5?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב')+', בר';
+ document.querySelectorAll('[data-tz]').forEach(e=>e.textContent=now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:e.dataset.tz}));
+}
+
+async function load(){
+ const all=[HOME,...WORLD];
+ const url='https://api.open-meteo.com/v1/forecast?latitude='+all.map(c=>c.lat).join(',')+'&longitude='+all.map(c=>c.lon).join(',')+
+  '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code'+
+  '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7';
+ try{
+  const res=await fetch(url);
+  if(!res.ok)throw 0;
+  const data=await res.json();
+  const [home,...rest]=Array.isArray(data)?data:[data];
+  const ck=kind(home.current.weather_code);
+  document.body.style.setProperty('--g1',SKY[ck][0]);
+  document.body.style.setProperty('--g2',SKY[ck][1]);
+  $('heroIcon').innerHTML=icon(ck);
+  $('heroT').textContent=r(home.current.temperature_2m)+'°';
+  $('heroD').textContent=DESC[ck];
+  $('facts').innerHTML=`<span>מרגיש כמו <b>${r(home.current.apparent_temperature)}°</b></span><span>לחות <b>${r(home.current.relative_humidity_2m)}%</b></span><span>רוח <b>${r(home.current.wind_speed_10m)} קמ"ש</b></span>`;
+  const d=home.daily;
+  $('week').innerHTML=d.time.map((t,i)=>{
+   const dt=new Date(t+'T12:00:00');
+   const p=d.precipitation_probability_max[i];
+   return `<div class="day${i===0?' today':''}"><div class="n">${i===0?'היום':DAYS[dt.getDay()]}</div>${icon(kind(d.weather_code[i]))}<div class="hi">${r(d.temperature_2m_max[i])}°</div><div class="lo">${r(d.temperature_2m_min[i])}°</div><div class="rain">${p>=20?'גשם '+p+'%':''}</div></div>`;
+  }).join('');
+  $('world').innerHTML=rest.map((c,i)=>{
+   const w=WORLD[i];
+   return `<div class="w" style="margin-bottom:1vw">${icon(kind(c.current.weather_code))}<div><div class="nm">${w.n}</div><div class="tm" data-tz="${w.tz}"></div></div><div><div class="t">${r(c.current.temperature_2m)}°</div><div class="hl">${r(c.daily.temperature_2m_min[0])}° / ${r(c.daily.temperature_2m_max[0])}°</div></div></div>`;
+  }).join('');
+  $('status').textContent='עודכן '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  tick();
+ }catch(e){
+  $('heroD').textContent='אין חיבור לתחזית, מנסה שוב בעוד דקה';
+  setTimeout(load,60000);
+ }
+}
+// ---- צלילי טבע: ציפורים, נחל ורוח, מסונתזים בדפדפן ----
+let ac=null,on=false,birdT=null,master=null;
+function startNature(){
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+ master.gain.linearRampToValueAtTime(.9,ac.currentTime+4);
+ // נחל: רעש חום מסונן
+ const len=ac.sampleRate*4,buf=ac.createBuffer(2,len,ac.sampleRate);
+ for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let last=0;for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.2}}
+ const src=ac.createBufferSource();src.buffer=buf;src.loop=true;
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;
+ const g=ac.createGain();g.gain.value=.22;
+ src.connect(lp).connect(g).connect(master);src.start();
+ // ציפורים
+ const chirp=()=>{
+  const t0=ac.currentTime,base=2200+Math.random()*2600,notes=2+Math.floor(Math.random()*6),pan=ac.createStereoPanner();
+  pan.pan.value=Math.random()*1.6-.8;pan.connect(master);
+  for(let i=0;i<notes;i++){
+   const t=t0+i*(.09+Math.random()*.08),o=ac.createOscillator(),e=ac.createGain(),f=base*(.85+Math.random()*.35);
+   o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(Math.random()<.5?1.5:.7),t+.07);
+   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.05+Math.random()*.05,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+.09);
+   o.connect(e).connect(pan);o.start(t);o.stop(t+.1);
+  }
+  birdT=setTimeout(chirp,700+Math.random()*3200);
+ };
+ chirp();
+ on=true;$('snd').textContent='❚❚ השתק';
+}
+function stopNature(){clearTimeout(birdT);if(master){master.gain.linearRampToValueAtTime(0,ac.currentTime+1.5);const m=master;setTimeout(()=>m.disconnect(),1600)}on=false;$('snd').textContent='▶ צלילי בוקר'}
+$('snd').addEventListener('click',()=>{try{on?stopNature():startNature();if(ac.state==='suspended')ac.resume()}catch(e){}});
+// ניסיון להפעיל לבד; אם הדפדפן חוסם, הכפתור נשאר מסומן ללחיצה בשלט
+try{startNature();if(ac.state==='suspended'){stopNature();$('snd').focus()}}catch(e){}
+
+tick();setInterval(tick,20000);
+load();setInterval(load,30*60000);
+}
+</script>
+</body>
+</html>
